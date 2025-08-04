@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard</title>
+    <style>
+        #container{
+            display: grid;
+            grid-template-columns: repeat(14,1fr);
+            gap: 20px;
+            box-shadow: rgba(0, 0,0,0.24);
+            background-color: #D6E4F0;
+            padding: 40px;
+            width: 80%;
+            margin: auto;
+        }
+        #container > button{
+            background-color:  #F4F1DE;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            border-radius: 10px;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        #enter,#shift{
+            grid-column: span 2;
+        }
+        #space{
+            grid-column: span 4;
+        }
+        #container > button:hover{
+            background-color: #9FB3D0;
+        } 
+        #text {
+            margin-top: 20px;
+            font-size: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            width: 80%;
+            min-height: 50px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <p id="text"></p>
+    <div id="container">
+        <button onclick="addKey('~')">~</button>
+        <button onclick="addKey('1')">1</button>
+        <button onclick="addKey('2')">2</button>
+        <button onclick="addKey('3')">3</button>
+        <button onclick="addKey('4')">4</button>
+        <button onclick="addKey('5')">5</button>
+        <button onclick="addKey('6')">6</button>
+        <button onclick="addKey('7')">7</button>
+        <button onclick="addKey('8')">8</button>
+        <button onclick="addKey('9')">9</button>
+        <button onclick="addKey('0')">0</button>
+        <button onclick="addKey('-')">-</button>
+        <button onclick="addKey('+')">+</button>
+        <button onclick="backspace()">BKSP</button>
+        <button onclick="addKey('\t')">TAB</button>
+        <button onclick="addKey('Q')">Q</button>
+        <button onclick="addKey('W')">W</button>
+        <button onclick="addKey('E')">E</button>
+        <button onclick="addKey('R')">R</button>
+        <button onclick="addKey('T')">T</button>
+        <button onclick="addKey('Y')">Y</button>
+        <button onclick="addKey('U')">U</button>
+        <button onclick="addKey('I')">I</button>
+        <button onclick="addKey('O')">O</button>
+        <button onclick="addKey('P')">P</button>
+        <button onclick="addKey('[')">[</button>
+        <button onclick="addKey(']')">]</button>
+        <button onclick="addKey('\\')">\\</button>
+        <button onclick="addKey('A')">A</button>
+        <button onclick="addKey('S')">S</button>
+        <button onclick="addKey('D')">D</button>
+        <button onclick="addKey('F')">F</button>
+        <button onclick="addKey('G')">G</button>
+        <button onclick="addKey('H')">H</button>
+        <button onclick="addKey('J')">J</button>
+        <button onclick="addKey('K')">K</button>
+        <button onclick="addKey('L')">L</button>
+        <button onclick="addKey(';')">;</button>
+        <button onclick="addKey('\'')">'</button>
+        <button id="enter" onclick="addKey('\n')">ENTER</button>
+        <button id="shift">SHIFT</button>
+        <button onclick="addKey('Z')">Z</button>
+        <button onclick="addKey('X')">X</button>
+        <button onclick="addKey('C')">C</button>
+        <button onclick="addKey('V')">V</button>
+        <button onclick="addKey('B')">B</button>
+        <button onclick="addKey('N')">N</button>
+        <button onclick="addKey('M')">M</button>
+        <button onclick="addKey('<')"><</button>
+        <button onclick="addKey('>')">></button>
+        <button onclick="addKey('?')">?</button>
+        <button onclick="addKey(' ')">SHIFT</button>
+        <button>CTRL</button>
+        <button>fn</button>
+        <button>win</button>
+        <button>ALT</button>
+        <button id="space" onclick="addKey(' ')">SPACE</button>
+        <button>ALT</button>
+        <button>CTRL</button>
+    </div>
+
+    
+
+    <script>
+        let textBox = document.getElementById("text");
+        let typedText = "";
+
+        function addKey(value) {
+            typedText += value;
+            textBox.textContent = typedText;
+        }
+
+        function backspace() {
+            typedText = typedText.slice(0, -1);
+            textBox.textContent = typedText;
+        }
+    </script>
+</body>
+</html>
